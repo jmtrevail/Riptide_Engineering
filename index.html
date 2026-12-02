@@ -88,23 +88,8 @@ header {
   width: 100%;
   background: #001325;
   color: #fff;
-  padding: 0rem 0;            /* use relative units for scaling */
+  padding: 30px 0 0;
   z-index: 1000;
-}
-
-/* responsive tweaks for smaller devices */
-@media (max-width: 768px) {
-  header {
-    padding: 0.7rem 0;      /* reduce vertical padding on mobile */
-  }
-
-  nav h1 {
-    font-size: 1.2em;       /* shrink logo text a bit */
-  }
-
-  nav ul {
-    gap: 10px;              /* tighten nav links spacing */
-  }
 }
 
 .container {
@@ -115,25 +100,42 @@ header {
 
 nav {
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-end;
   align-items: center;
+  position: relative;
 }
 
 nav h1 {
   font-size: 1.5em;
   letter-spacing: 2px;
+  position: absolute;
+  left: 0;
+  top: 50%;
+  margin: 0;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(calc(-50% - 8px));
+  transition: opacity 0.35s ease, transform 0.35s ease;
+  pointer-events: none;
+}
+
+header.is-scrolled nav h1 {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(-50%);
+  pointer-events: auto;
 }
 
 /* ensure header logo image stays appropriately sized */
 #logo-img {
-  height: 100px;              /* adjust as needed to fit header */
+  height: 48px;
   display: block;
 }
 
-@media (max-width: 768px) {
-  #logo-img {
-    height: 60px;
-  }
+header nav ul {
+  margin-right: clamp(0px, 12.4vw, 100px);
+  gap: 16px;
+  font-size: 1em;
 }
 
 nav ul {
@@ -152,52 +154,103 @@ nav ul li a:hover {
 }
 
 #hero {
-  height: 120vh;
-  min-height: 60px;
-  background: 
-    linear-gradient(to bottom,
-      rgba(0, 0, 0, 0) 60%,    /* transparent for most of the image */
-      #00162B 100%),            /* finish in light grey to match About */
-    url('Jackets.jpg') center 72% / cover no-repeat;
-  display: flex;
-  align-items: flex-start;
-  justify-content: center;
+  height: 100vh;
+  height: 100svh;
+  min-height: 640px;
+  overflow: hidden;
+  background: linear-gradient(to bottom, #001325 0%, #001325 50%, #293649 100%);
   color: #fff;
-  text-align: center;
-  padding: 160px 20px 0;
   position: relative;
 }
-#hero > div {
+
+#hero .hero-image {
+  position: absolute;
+  inset: 0;
+  background: #FD9A62;
+  clip-path: polygon(63.5% 12.5%, 100% 12.5%, 100% 100%, 47% 100%);
+}
+
+#hero::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 10px;
+  width: 47.8%;
+  height: 1.4%;
+  background: #FD9A62;
+  z-index: 1;
+}
+
+#hero .hero-photo {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  clip-path: polygon(64% 13.9%, 100% 13.9%, 100% 100%, 47.8% 100%);
+}
+
+#hero .hero-photo img {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 53%;
+  height: 87.5%;
+  object-fit: cover;
+  object-position: 90% center;
+  transform: scaleX(-1);
+}
+
+#hero .hero-copy {
+  position: absolute;
+  top: 17%;
+  left: 6%;
+  width: min(42vw, 90vh, 960px);
   display: flex;
   flex-direction: column;
-  align-items: center;
-  width: 100%;
-  height: 100%;
+  align-items: flex-start;
+  text-align: left;
+  z-index: 1;
 }
+
+#hero .hero-copy h1 {
+  width: 100%;
+  margin: 0;
+}
+
+#hero .hero-logo {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 #hero h2 {
   font-size: 3em;
   margin-bottom: 0px;
 }
 
 #hero p.hero-main {
-  font-size: 1.4em;
-  margin-top: 90px;
+  max-width: min(90%, 900px);
+  font-size: clamp(2rem, min(3vw, 3.5vh), 4rem);
+  font-weight: 300;
+  line-height: 1.28;
+  margin-top: 120px;
   margin-bottom: 0;
-  display: inline-block;             /* shrink-wrap text */
-  /* transparent background */
-  background: rgba(253,154,98,0);
-  padding: 0px 0px;
-  border-radius: 0px;
 }
 
 #hero p.hero-note {
-  font-size: 1.7em;
-  margin-top: auto;
-  margin-bottom: 0px;
+  position: absolute;
+  top: auto;
+  bottom: 8%;
+  right: 2.5%;
+  width: 42%;
+  font-size: clamp(1.2em, 1.65vw, 1.4em);
+  margin: 0;
   color: #BABECA;
   opacity: 1;
   letter-spacing: 1px;
   word-spacing: 0.35em;
+  text-align: center;
+  white-space: nowrap;
+  z-index: 1;
 }
 
 #hero a {
@@ -216,17 +269,74 @@ nav ul li a:hover {
 }
 
 @media (max-width: 768px) {
+  header {
+    padding: 10px 0 0;
+  }
+  header nav {
+    justify-content: space-between;
+  }
+  nav h1 {
+    position: static;
+    transform: translateY(-8px);
+  }
+  header.is-scrolled nav h1 {
+    transform: translateY(0);
+  }
+  #logo-img {
+    height: 48px;
+  }
+  header nav ul {
+    margin-right: 0;
+    gap: 0;
+  }
+  #hero {
+    min-height: 700px;
+  }
+  #hero::after {
+    display: none;
+  }
+  #hero .hero-image {
+    inset: 63% 0 0;
+    clip-path: none;
+  }
+  #hero .hero-photo {
+    inset: 10px 0 0;
+    clip-path: none;
+  }
+
+  #hero .hero-photo img {
+    width: 100%;
+    height: 100%;
+  }
+  #hero .hero-copy {
+    top: 19%;
+    left: 8%;
+    width: 84%;
+    align-items: center;
+    text-align: center;
+  }
   #hero p.hero-main {
-    font-size: 1.2em;
-    margin-top: 90px;
+    width: 100%;
+    max-width: 420px;
+    font-size: 1.25em;
+    line-height: 1.4;
+    margin-top: 28px;
+    padding-right: 0;
+    text-align: center;
   }
   #hero p.hero-note {
+    top: 66%;
+    bottom: auto;
+    left: 0;
+    right: 0;
+    width: 100%;
     font-size: 1em;
     letter-spacing: 1px;
     word-spacing: 0.1em;
-    margin-top: auto;
-    margin-bottom: 16px;
+    margin: 0;
     color: #fff;
+    text-align: center;
+    white-space: nowrap;
   }
   #about .section-title span {
     display: block;
@@ -258,14 +368,7 @@ h2.section-title {
 
 /* ABOUT */
 #about {
-  background: linear-gradient(to bottom, #00162B 6%, #000B14 100%); /* white → light grey */
-}
-
-
-#about .section-title {
-  font-size: 2em;
-  margin-bottom: 50px;
-  line-height: 1;
+  background-color: #00221E;
 }
 
 #about p {
@@ -274,21 +377,13 @@ h2.section-title {
   text-align: center;
   font-size: 1.3em;
   line-height: 2;
-  margin-bottom: 20px;
+  margin-bottom: -30px;
+  margin-top: 60px;
 }
 
 #about h2,
 #about p {
-  color: #BABECA;
-}
-
-.about-separator {
-  width: 100px;               /* line length */
-  border: none;              
-  height: 2px;               /* line thickness */
-  background-color: #FD9A62; /* line color (or any accent) */
-  margin: 50px auto;         /* spacing above/below and center it */
-  border-radius: 1px;        /* slightly rounded edges */
+  color: #626A7D;
 }
 
 .project-separator {
@@ -314,10 +409,10 @@ h2.section-title {
 
 #about {
   position: relative;
-  background-color: #0C0508; /* Oxford Blue */
+  background-color: #fff;
   margin-top: -10px;
   padding: 10px 20px 60px;
-  color: white;
+  color: #626A7D;
   /*clip-path: polygon(0 0, 100% 0, 100% 100%, 0 90%);*/
 }
 
@@ -407,6 +502,102 @@ h2.section-title {
 #testimonials {
   background: linear-gradient(to right, #001325 0%, #626A7d 100%);
   padding: 80px 20px 80px;
+  min-height: 540px;
+  display: flex;
+  flex-direction: column;
+}
+
+.testimonial-heading {
+  width: 90%;
+  max-width: 1100px;
+  margin: 0 auto 24px;
+  color: #BABECA;
+  font-size: 2em;
+  text-align: center;
+}
+
+.testimonial-carousel {
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: stretch;
+}
+
+#testimonials .testimonial-track {
+  display: flex;
+  flex: 1;
+  align-items: stretch;
+  gap: 24px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  padding: 0;
+  width: 100%;
+}
+
+#testimonials .testimonial-track::-webkit-scrollbar {
+  display: none;
+}
+
+.testimonial-arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.4);
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition: color 0.2s ease;
+}
+
+.testimonial-arrow:hover,
+.testimonial-arrow:focus-visible {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.testimonial-arrow:focus-visible {
+  outline: 2px solid #FD9A62;
+  outline-offset: -2px;
+}
+
+.testimonial-arrow--previous {
+  left: 0;
+}
+
+.testimonial-arrow--next {
+  right: 0;
+}
+
+.testimonial-arrow svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+
+@media (max-width: 768px) {
+  #testimonials .testimonial-quote {
+    margin-inline: 40px;
+  }
+}
+
+.testimonial-slide {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .testimonial-quote {
@@ -600,7 +791,7 @@ margin: 40px auto;         /* equal top and bottom spacing, center horizontally 
   align-items: center;
   gap: 20px;
   flex-wrap: nowrap;
-  background-color: #f5f5f5;
+  background-color: #fff;
   padding: 30px;
   border-radius: 10px;
   max-width: 1000px;
@@ -660,7 +851,7 @@ margin: 40px auto;         /* equal top and bottom spacing, center horizontally 
 
 /* New section for accreditation logos */
 #accreditations {
-  background-color: #000B14;
+  background-color: #fff;
   padding: 20px 0px;
 }
 #accreditations .accreditation-logos {
@@ -684,57 +875,76 @@ margin: 40px auto;         /* equal top and bottom spacing, center horizontally 
 }
 
 .projects-grid {
-  display: flex;
-  gap: 24px;
-  align-items: stretch;
+  display: grid;
+  grid-template-columns: 53% 47%;
+  grid-template-rows: minmax(320px, auto);
+  position: relative;
   max-width: 1100px;
   margin: 0 auto;
-  background: #ffffff;     /* card background covers image + text */
-  padding: 18px;           /* inner spacing */
+  background: #ffffff;
+  padding: 0;
   border-radius: 10px;
   box-shadow: 0 8px 26px rgba(0,0,0,0.08);
-  overflow: hidden;        /* clip child corners */
-  margin-bottom: 24px;    /* vertical space between project cards */
+  overflow: hidden;
+  margin-bottom: 24px;
+}
+
+.projects-grid::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: #FD9A62;
+  clip-path: polygon(
+    calc(53% - 9px) 0,
+    calc(53% + 7px) 0,
+    calc(35.51% + 7px) 100%,
+    calc(35.51% - 9px) 100%
+  );
+  pointer-events: none;
 }
 
 .projects-grid .project-image {
-  flex: 1 1 50%;
-  max-width: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;   /* clip image to the rounded container */
-  border-radius: 8px;
+  grid-column: 1;
+  grid-row: 1;
+  position: relative;
+  min-width: 0;
+  min-height: 320px;
+  overflow: hidden;
+  clip-path: polygon(0 0, 100% 0, 67% 100%, 0 100%);
 }
 
 .project-text {
-  flex: 1 1 50%;
-  padding: 18px;
-  color: #293649;          /* dark text to read on white card */
-  background: transparent; /* moved to .projects-grid */
+  grid-column: 2;
+  grid-row: 1;
+  min-width: 0;
+  padding: 32px;
+  color: #001325;
+  background: #ffffff;
   border-radius: 0;
   box-shadow: none;
 }
 
-/* center headings inside each project card */
 #projects .project-text h3 {
-  text-align: center;
+  text-align: left;
   margin-top: 0;
 }
 
-/* justify project paragraph text for cleaner edges */
 #projects .project-text p {
-  text-align: justify;
+  text-align: left;
   hyphens: auto;
 }
 
 .projects-grid .project-image img {
+  position: absolute;
+  inset: 0;
   display: block;
-  width: 100%;     /* fill container width while keeping aspect ratio */
-  height: auto;
+  width: 100%;
+  height: 100%;
   max-width: 100%;
-  max-height: 420px;
-  border-radius: 8px !important; /* force rounding so corners show */
+  max-height: none;
+  object-fit: cover;
+  border-radius: 0 !important;
 }
 
 /* specific image class to force rounding where needed */
@@ -759,6 +969,7 @@ margin: 40px auto;         /* equal top and bottom spacing, center horizontally 
   justify-content: center;
   gap: 8px; /* tighter gap between logos */
   align-items: center;
+  flex-wrap: wrap;
   margin-top: 6px; /* reduce space between text and logos */
 }
 
@@ -775,24 +986,35 @@ margin: 40px auto;         /* equal top and bottom spacing, center horizontally 
 
 @media (max-width: 768px) {
   .projects-grid {
+    display: flex;
     flex-direction: column;
   }
 
-  .project-text {
-    padding-left: 0;
-    padding-top: 12px;
+  .projects-grid::after {
+    display: none;
   }
 
-  .project-image {
-    /* ensure the image container fills the card on narrow screens */
-    flex: 1 1 100% !important;
+  .projects-grid .project-text {
+    order: 1;
+    padding: 24px;
+    border-bottom: 8px solid #FD9A62;
+  }
+
+  .projects-grid .project-image {
+    order: 2;
+    position: relative;
+    flex: 0 0 auto !important;
     max-width: 100% !important;
     width: 100% !important;
+    min-height: 0;
+    clip-path: none;
     justify-content: center;
     align-items: center;
   }
 
   .projects-grid .project-image img {
+    position: relative;
+    inset: auto;
     display: block;
     margin: 0 auto !important;
     height: auto !important;
@@ -800,7 +1022,7 @@ margin: 40px auto;         /* equal top and bottom spacing, center horizontally 
     width: 100% !important;        /* fill the available width of the image container */
     max-width: 100% !important;   /* ensure image isn't capped smaller than container */
     object-fit: cover !important;
-    border-radius: 8px !important; /* ensure corners stay rounded */
+    border-radius: 0 !important;
   }
 
   /* allow project logos to wrap onto a new line on narrow screens
@@ -1022,19 +1244,21 @@ footer {
 </header>
 
 <section id="hero">
-<div>
-<!--<h2>Riptide Engineering</h2> -->
-<p class="hero-main">We believe that to achieve excellence, innovation and robust engineering practices must go hand-in-hand
-<br> Our aim is to drive that innovation to make a positive impact on projects, technologies and the future </p>
-<p class="hero-note">MECHANICAL   |   SYSTEMS   |   STRUCTURAL</p>
+<div class="hero-image" aria-hidden="true">
+  <div class="hero-photo">
+    <img src="Jackets.jpg" alt="">
+  </div>
 </div>
+<div class="hero-copy">
+  <h1><img src="Logo%20light%20no%20background.png" alt="Riptide Engineering" class="hero-logo"></h1>
+  <p class="hero-main">We drive quality and innovation to make a positive impact on projects, technologies, and the future</p>
+</div>
+<p class="hero-note">MECHANICAL | SYSTEMS | STRUCTURAL</p>
 </section>
 
 <section id="about">
   <div class="container">
     <div class="about-box">
-      </h2>
-        <hr class="about-separator"> <!-- horizontal line -->
       <p>
         With expertise in renewables, offshore equipment, energy, and infrastructure, we bring a track record of advanced innovation coupled with practical delivery. From feasibility to de-commissioning, we span the full life-cycle of engineering development, to turn ideas and projects into reality.
       </p>
@@ -1099,10 +1323,23 @@ footer {
 </section>
 
 <section id="testimonials">
-  <div class="container">
-    <p class="testimonial-quote">“Jack and Steven integrated seamlessly into the Longitude team and processes. The project was proving an innovative concept to accelerate the energy transition by providing efficient long duration energy storage for variable renewable energy generation. <br> <br> They quickly organised and scoped the required deliverables and then delivered results which advanced the technology, met the client's needs and was within budget. They communicated the work with clarity to all stakeholders, and we look forward to working with them again in the future.” <br> <span> RV Ahilan - ABL Chief Energy Transition Officer</span> <br> <br></p>
-    <p class="testimonial-quote">"Tadek were delivering a time pressured job for an offshore client.  Steven and Jack responded very quickly and seamlessly integrated into our team. They were hands-on, worked with rigour and quality and became essential to getting the project successfully over the line. We look forward to working with the Riptide team again in future." <br> <span> Dr. Pierpaolo Ricci - Technical Authority – Naval Architecture, Mooring & Floating Systems</span></p>
- </div>
+  <h2 class="testimonial-heading" id="testimonial-heading">Client Testimonials</h2>
+  <div class="container testimonial-carousel">
+    <button class="testimonial-arrow testimonial-arrow--previous" type="button" aria-label="Previous testimonial" data-testimonial-direction="-1">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>
+    </button>
+    <div class="testimonial-track" role="region" aria-labelledby="testimonial-heading" tabindex="0">
+      <article class="testimonial-slide">
+        <p class="testimonial-quote">“Jack and Steven integrated seamlessly into the Longitude team and processes. The project was proving an innovative concept to accelerate the energy transition by providing efficient long duration energy storage for variable renewable energy generation. <br> <br> They quickly organised and scoped the required deliverables and then delivered results which advanced the technology, met the client's needs and was within budget. They communicated the work with clarity to all stakeholders, and we look forward to working with them again in the future.” <br> <span> RV Ahilan - ABL Chief Energy Transition Officer</span> <br> <br></p>
+      </article>
+      <article class="testimonial-slide">
+        <p class="testimonial-quote">"Tadek were delivering a time pressured job for an offshore client.  Steven and Jack responded very quickly and seamlessly integrated into our team. They were hands-on, worked with rigour and quality and became essential to getting the project successfully over the line. We look forward to working with the Riptide team again in future." <br> <span> Dr. Pierpaolo Ricci - Technical Authority – Naval Architecture, Mooring & Floating Systems</span></p>
+      </article>
+    </div>
+    <button class="testimonial-arrow testimonial-arrow--next" type="button" aria-label="Next testimonial" data-testimonial-direction="1">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
+    </button>
+  </div>
 </section>
 
 <section id="services-accreditation">
@@ -1144,6 +1381,16 @@ footer {
 <hr class="project-separator">
       <div class="projects-grid">
         <div class="project-image">
+          <img src="RBS working-3.jpg" alt="Project image placeholder" class="project-image-img">
+        </div>
+        <div class="project-text">
+          <h3>Offshore Floating Structure for the Energy Sector</h3>
+          <p> Riptide supported a client with the design and analysis of an offshore floating structure. With fast approaching fabrication deadlines, Riptide provided a swift response to the clients needs, joining the client's team within days to successfully help them deliver on-time and to the relevant offshore codes. Multiple of the floating structures will be deployed as part of a large coastal energy infrastructure project in 2027. The project was successful, with further details to be announced later in 2026. <p></p>Riptide enabled a rapid and seamless resource supplementation for their client, bringing valuable expertise and engineering rigor.</p>
+          </div>
+        </div>
+
+      <div class="projects-grid">
+        <div class="project-image">
           <img src="LRS.jpg" alt="Project image placeholder" class="project-image-img">
         </div>
         <div class="project-text">
@@ -1154,17 +1401,6 @@ footer {
             <img src="NGT.png" alt="Partner logo" class="project-logo project-logo--white">
             <img src="sgn.svg" alt="Partner logo" class="project-logo project-logo--white">
             <img src="Edi.png" alt="Partner logo" class="project-logo project-logo--white">
-          </div>
-        </div>
-      </div>
-
-      <div class="projects-grid">
-        <div class="project-image">
-          <img src="RBS working-3.jpg" alt="Project image placeholder" class="project-image-img">
-        </div>
-        <div class="project-text">
-          <h3>Offshore Floating Structure for the Energy Sector</h3>
-          <p> Riptide supported a client with the design and analysis of an offshore floating structure. With fast approaching fabrication deadlines, Riptide provided a swift response to the clients needs, joining the client's team within days to successfully help them deliver on-time and to the relevant offshore codes. Multiple of the floating structures will be deployed as part of a large coastal energy infrastructure project in 2027. The project was successful, with further details to be announced later in 2026. <p></p>Riptide enabled a rapid and seamless resource supplementation for their client, bringing valuable expertise and engineering rigor.</p>
           </div>
         </div>
       </div>
@@ -1364,6 +1600,46 @@ footer {
       navMenu.classList.remove('active');
     });
   });
+
+  const siteHeader = document.querySelector('header');
+  const heroSection = document.getElementById('hero');
+  const updateHeaderOnScroll = () => {
+    siteHeader.classList.toggle('is-scrolled', heroSection.getBoundingClientRect().bottom <= 0);
+  };
+
+  window.addEventListener('scroll', updateHeaderOnScroll, { passive: true });
+  window.addEventListener('resize', updateHeaderOnScroll);
+  updateHeaderOnScroll();
+
+  const testimonialTrack = document.querySelector('.testimonial-track');
+  if (testimonialTrack) {
+    const testimonialSlides = Array.from(testimonialTrack.querySelectorAll('.testimonial-slide'));
+    const testimonialControls = document.querySelectorAll('[data-testimonial-direction]');
+
+    testimonialControls.forEach(control => {
+      control.addEventListener('click', () => {
+        const trackRect = testimonialTrack.getBoundingClientRect();
+        const currentScroll = testimonialTrack.scrollLeft;
+        let currentIndex = 0;
+        let closestDistance = Infinity;
+
+        testimonialSlides.forEach((slide, index) => {
+          const slideOffset = slide.getBoundingClientRect().left - trackRect.left + currentScroll;
+          const distance = Math.abs(slideOffset - currentScroll);
+          if (distance < closestDistance) {
+            currentIndex = index;
+            closestDistance = distance;
+          }
+        });
+
+        const direction = Number(control.dataset.testimonialDirection);
+        const nextIndex = (currentIndex + direction + testimonialSlides.length) % testimonialSlides.length;
+        const nextSlide = testimonialSlides[nextIndex];
+        const nextOffset = nextSlide.getBoundingClientRect().left - trackRect.left + currentScroll;
+        testimonialTrack.scrollTo({ left: nextOffset, behavior: 'smooth' });
+      });
+    });
+  }
 </script>
 
 </body>
