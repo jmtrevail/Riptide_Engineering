@@ -133,9 +133,15 @@ header.is-scrolled nav h1 {
 }
 
 header nav ul {
-  margin-right: clamp(0px, 12.4vw, 100px);
-  gap: 16px;
+  margin-right: clamp(-50px, calc(29vw - 418px), 0px);
+  gap: 20px;
   font-size: 1em;
+}
+
+@media (min-width: 1223px) {
+  header nav ul {
+    margin-right: clamp(-280px, calc(139px - 16vw), 20px);
+  }
 }
 
 nav ul {
@@ -501,7 +507,7 @@ h2.section-title {
 /* TESTIMONIALS SECTION */
 #testimonials {
   background: linear-gradient(to right, #001325 0%, #626A7d 100%);
-  padding: 80px 20px 80px;
+  padding: 60px 20px 10px;
   min-height: 540px;
   display: flex;
   flex-direction: column;
@@ -510,7 +516,7 @@ h2.section-title {
 .testimonial-heading {
   width: 90%;
   max-width: 1100px;
-  margin: 0 auto 24px;
+  margin: 0 auto 0px;
   color: #BABECA;
   font-size: 2em;
   text-align: center;
@@ -632,7 +638,7 @@ h2.section-title {
 .bio {
   background: #ccd5e0;
   padding: 20px;
-  border-radius: 10px;
+  border-radius: 0;
 }
 
 .bio img {
@@ -883,7 +889,7 @@ margin: 40px auto;         /* equal top and bottom spacing, center horizontally 
   margin: 0 auto;
   background: #ffffff;
   padding: 0;
-  border-radius: 10px;
+  border-radius: 0;
   box-shadow: 0 8px 26px rgba(0,0,0,0.08);
   overflow: hidden;
   margin-bottom: 24px;
@@ -915,10 +921,14 @@ margin: 40px auto;         /* equal top and bottom spacing, center horizontally 
 }
 
 .project-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   grid-column: 2;
   grid-row: 1;
   min-width: 0;
-  padding: 32px;
+  padding: 24px;
+  gap: 12px;
   color: #001325;
   background: #ffffff;
   border-radius: 0;
@@ -927,12 +937,21 @@ margin: 40px auto;         /* equal top and bottom spacing, center horizontally 
 
 #projects .project-text h3 {
   text-align: left;
-  margin-top: 0;
+  margin: 0;
 }
 
 #projects .project-text p {
   text-align: left;
+  margin: 0;
   hyphens: auto;
+}
+
+#projects .project-text .project-logos {
+  margin-top: 0;
+}
+
+#projects .project-text .project-logos .project-logo {
+  margin: 0 auto;
 }
 
 .projects-grid .project-image img {
@@ -996,7 +1015,8 @@ margin: 40px auto;         /* equal top and bottom spacing, center horizontally 
 
   .projects-grid .project-text {
     order: 1;
-    padding: 24px;
+    flex-grow: 1;
+    padding: 18px;
     border-bottom: 8px solid #FD9A62;
   }
 
@@ -1330,11 +1350,12 @@ footer {
     </button>
     <div class="testimonial-track" role="region" aria-labelledby="testimonial-heading" tabindex="0">
       <article class="testimonial-slide">
-        <p class="testimonial-quote">“Jack and Steven integrated seamlessly into the Longitude team and processes. The project was proving an innovative concept to accelerate the energy transition by providing efficient long duration energy storage for variable renewable energy generation. <br> <br> They quickly organised and scoped the required deliverables and then delivered results which advanced the technology, met the client's needs and was within budget. They communicated the work with clarity to all stakeholders, and we look forward to working with them again in the future.” <br> <span> RV Ahilan - ABL Chief Energy Transition Officer</span> <br> <br></p>
-      </article>
-      <article class="testimonial-slide">
         <p class="testimonial-quote">"Tadek were delivering a time pressured job for an offshore client.  Steven and Jack responded very quickly and seamlessly integrated into our team. They were hands-on, worked with rigour and quality and became essential to getting the project successfully over the line. We look forward to working with the Riptide team again in future." <br> <span> Dr. Pierpaolo Ricci - Technical Authority – Naval Architecture, Mooring & Floating Systems</span></p>
       </article>
+      <article class="testimonial-slide">
+        <p class="testimonial-quote">“Jack and Steven integrated seamlessly into the Longitude team and processes. The project was proving an innovative concept to accelerate the energy transition by providing efficient long duration energy storage for variable renewable energy generation. <br> <br> They quickly organised and scoped the required deliverables and then delivered results which advanced the technology, met the client's needs and was within budget. They communicated the work with clarity to all stakeholders, and we look forward to working with them again in the future.” <br> <span> RV Ahilan - ABL Chief Energy Transition Officer</span> <br> <br></p>
+      </article>
+
     </div>
     <button class="testimonial-arrow testimonial-arrow--next" type="button" aria-label="Next testimonial" data-testimonial-direction="1">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
@@ -1409,6 +1430,35 @@ footer {
       
       <h2 class="section-title"> Previous Experience </h2>
       <hr class="project-separator">
+
+      <div class="projects-grid">
+        <div class="project-text">
+          <h3>Flex-lay and Cablelay Systems</h3>
+          <p>During Steven’s time at National Oilwell Varco (NOV), he was involved in multiple flex-lay and cablelay system designs. He was the technical and project lead for the design, fabrication, assembly and installation of a 5000-tonne cable carousel with loading tower and 2-track tensioner for LS Cables and Systems. The multi-disciplinary project was delivered to tight timescales and included design and build certification from DNV. The equipment went on to connect the Norther Offshore Windfarm to the Belgian grid.</p>
+        <div class="project-logos">
+            <img src="LS.png" alt="Company logo" class="project-logo project-logo--white">
+            <img src="NOV.png" alt="Company logo" class="project-logo project-logo--white">
+          </div>
+        </div>
+        <div class="project-image">
+          <img src="Flexlay.jpg" alt="Project image placeholder" class="project-image-img">
+        </div>       
+      </div>
+
+      <div class="projects-grid">
+        <div class="project-text">
+          <h3>Reel Hub Drive System</h3>
+          <p>Whilst working for NOV, Steven was the lead mechanical and structural designer for a 350 tonne Reel Hub Drive System (RHDS). This was a multifunctional cable handling device, featuring hydraulic, electrical and mechanical systems, designed to be installed on vessel decks. The system was delivered to COOEC and has completed various flex/cable lay operations.</p>
+        <div class="project-logos">
+            <img src="NOV.png" alt="Company logo" class="project-logo project-logo--white">
+            <img src="cooec.png" alt="Company logo" class="project-logo project-logo--white">
+          </div>
+        </div>
+        <div class="project-image">
+          <img src="Reeldrive.jpg" alt="Project image placeholder" class="project-image-img">
+        </div>       
+      </div>
+
       <div class="projects-grid">
         <div class="project-text">
           <h3>Pioneering Gravitational Energy Storage System</h3>
@@ -1421,6 +1471,22 @@ footer {
         <div class="project-image">
           <img src="Gravity.jpg" alt="Project image placeholder" class="project-image-img">
         </div>       
+      </div>
+
+            <div class="projects-grid">
+        <div class="project-text">
+          <h3>Upending Control Centre</h3>
+          <p>At NOV, Steven was responsible for the installation and commissioning of a hydraulic upending control centre (UCC) of the Shah Deniz 2 jacket. The project involved coordinating and quality control of multiple subcontractors in Baku, Azerbaijan. The UCC was used to upend and then flood and sink the jacket in the desired location.  The jacket successfully launched in the Caspian Sea in 2017.<p>
+        <div class="project-logos">
+            <img src="NOV.png" alt="Company logo" class="project-logo project-logo--white">
+            <img src="BP.png" alt="Company logo" class="project-logo project-logo--white">
+            <img src="KBR.png" alt="Company logo" class="project-logo project-logo--white">
+          </div>
+        </div>
+
+        <div class="project-image">
+          <img src="Upend.jpg" alt="Project image placeholder">
+        </div>
       </div>
 
       <div class="projects-grid">
@@ -1436,19 +1502,6 @@ footer {
         </div>       
       </div>
 
-      <div class="projects-grid">
-        <div class="project-text">
-          <h3>Flex-lay and Cablelay Systems</h3>
-          <p>During Steven’s time at National Oilwell Varco (NOV), he was involved in multiple flex-lay and cablelay system designs. He was the technical and project lead for the design, fabrication, assembly and installation of a 5000-tonne cable carousel with loading tower and 2-track tensioner for LS Cables and Systems. The multi-disciplinary project was delivered to tight timescales and included design and build certification from DNV. The equipment went on to connect the Norther Offshore Windfarm to the Belgian grid.</p>
-        <div class="project-logos">
-            <img src="LS.png" alt="Company logo" class="project-logo project-logo--white">
-            <img src="NOV.png" alt="Company logo" class="project-logo project-logo--white">
-          </div>
-        </div>
-        <div class="project-image">
-          <img src="Flexlay.jpg" alt="Project image placeholder" class="project-image-img">
-        </div>       
-      </div>
 
       <div class="projects-grid">
         <div class="project-text">
@@ -1476,19 +1529,7 @@ footer {
         </div>
       </div> -->
 
-      <div class="projects-grid">
-        <div class="project-text">
-          <h3>Reel Hub Drive System</h3>
-          <p>Whilst working for NOV, Steven was the lead mechanical and structural designer for a 350 tonne Reel Hub Drive System (RHDS). This was a multifunctional cable handling device, featuring hydraulic, electrical and mechanical systems, designed to be installed on vessel decks. The system was delivered to COOEC and has completed various flex/cable lay operations.</p>
-        <div class="project-logos">
-            <img src="NOV.png" alt="Company logo" class="project-logo project-logo--white">
-            <img src="cooec.png" alt="Company logo" class="project-logo project-logo--white">
-          </div>
-        </div>
-        <div class="project-image">
-          <img src="Reeldrive.jpg" alt="Project image placeholder" class="project-image-img">
-        </div>       
-      </div>
+      
 
       <div class="projects-grid">
         <div class="project-text">
@@ -1535,22 +1576,6 @@ footer {
         </div>
       </div>
 
-      <div class="projects-grid">
-        <div class="project-text">
-          <h3>Upending Control Centre</h3>
-          <p>At NOV, Steven was responsible for the installation and commissioning of a hydraulic upending control centre (UCC) of the Shah Deniz 2 jacket. The project involved coordinating and quality control of multiple subcontractors in Baku, Azerbaijan. The UCC was used to upend and then flood and sink the jacket in the desired location.  The jacket successfully launched in the Caspian Sea in 2017.<p>
-        <div class="project-logos">
-            <img src="NOV.png" alt="Company logo" class="project-logo project-logo--white">
-            <img src="BP.png" alt="Company logo" class="project-logo project-logo--white">
-            <img src="KBR.png" alt="Company logo" class="project-logo project-logo--white">
-          </div>
-        </div>
-
-        <div class="project-image">
-          <img src="Upend.jpg" alt="Project image placeholder">
-        </div>
-      </div>
-
     </div>
   </section>
 
@@ -1585,6 +1610,22 @@ footer {
 </footer>
 
 <script>
+  const projectCards = Array.from(document.querySelectorAll('#projects .projects-grid'));
+  const equalizeProjectCardHeights = () => {
+    projectCards.forEach(card => {
+      card.style.height = '';
+    });
+
+    const tallestCard = Math.max(...projectCards.map(card => card.getBoundingClientRect().height));
+    projectCards.forEach(card => {
+      card.style.height = `${tallestCard}px`;
+    });
+  };
+
+  equalizeProjectCardHeights();
+  window.addEventListener('load', equalizeProjectCardHeights);
+  window.addEventListener('resize', equalizeProjectCardHeights);
+
   // Hamburger menu toggle
   const hamburger = document.getElementById('hamburger-menu');
   const navMenu = document.getElementById('nav-menu');
